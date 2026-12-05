@@ -28,5 +28,3 @@ Thumbs.db
 # Java / Maven
 *.class
 
-# Local configuration containing secrets
-backend/src/main/resources/application.properties
