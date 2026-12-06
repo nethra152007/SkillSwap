@@ -150,7 +150,7 @@ export default function ExploreSkills({
   }, []);
 
   useEffect(() => {
-    fetch('http://localhost:8080/api/skills')
+    fetch('https://skillswap-qivf.onrender.com/api/skills')
       .then((response) => {
         if (!response.ok) {
           throw new Error('Failed to fetch skills');
@@ -196,7 +196,7 @@ export default function ExploreSkills({
     setMatchesError('');
 
     Promise.all([
-      fetch(`http://localhost:8080/api/teaches/matches/${studentId}`).then(
+      fetch(`https://skillswap-qivf.onrender.com/api/teaches/matches/${studentId}`).then(
         (response) => {
           if (!response.ok) {
             throw new Error('Failed to fetch matches');
@@ -206,7 +206,7 @@ export default function ExploreSkills({
         }
       ),
 
-      fetch('http://localhost:8080/api/students').then((response) => {
+      fetch('https://skillswap-qivf.onrender.com/api/students').then((response) => {
         if (!response.ok) {
           throw new Error('Failed to fetch students');
         }
@@ -214,7 +214,7 @@ export default function ExploreSkills({
         return response.json();
       }),
 
-      fetch('http://localhost:8080/api/skills').then((response) => {
+      fetch('https://skillswap-qivf.onrender.com/api/skills').then((response) => {
         if (!response.ok) {
           throw new Error('Failed to fetch skills');
         }
@@ -222,7 +222,7 @@ export default function ExploreSkills({
         return response.json();
       }),
 
-      fetch('http://localhost:8080/api/teaches').then((response) => {
+      fetch('https://skillswap-qivf.onrender.com/api/teaches').then((response) => {
         if (!response.ok) {
           throw new Error('Failed to fetch teaches');
         }
@@ -320,7 +320,7 @@ export default function ExploreSkills({
 
     try {
       const response = await fetch(
-        'http://localhost:8080/api/teaches'
+        'https://skillswap-qivf.onrender.com/api/teaches'
       );
 
       if (!response.ok) {
@@ -372,13 +372,13 @@ export default function ExploreSkills({
     try {
       const [studentResponse, teachesResponse, wantsResponse, reviewsResponse] =
         await Promise.all([
-          fetch(`http://localhost:8080/api/students/${match.studentId}`),
-          fetch('http://localhost:8080/api/teaches'),
+          fetch(`https://skillswap-qivf.onrender.com/api/students/${match.studentId}`),
+          fetch('https://skillswap-qivf.onrender.com/api/teaches'),
           fetch(
-            `http://localhost:8080/api/wants-to-learn/student/${match.studentId}`
+            `https://skillswap-qivf.onrender.com/api/wants-to-learn/student/${match.studentId}`
           ),
           fetch(
-            `http://localhost:8080/api/reviews/reviewee/${match.studentId}`
+            `https://skillswap-qivf.onrender.com/api/reviews/reviewee/${match.studentId}`
           ),
         ]);
 
@@ -459,7 +459,7 @@ export default function ExploreSkills({
 
     try {
       const response = await fetch(
-        'http://localhost:8080/api/swap-requests',
+        'https://skillswap-qivf.onrender.com/api/swap-requests',
         {
           method: 'POST',
           headers: {

@@ -62,7 +62,7 @@ export default function StudentProfile() {
     const studentId = storedStudentId ? Number(storedStudentId) : 1;
 
     Promise.all([
-      fetch(`http://localhost:8080/api/students/${studentId}`).then(
+      fetch(`https://skillswap-qivf.onrender.com/api/students/${studentId}`).then(
         (response) => {
           if (!response.ok) {
             throw new Error('Failed to fetch student');
@@ -71,7 +71,7 @@ export default function StudentProfile() {
         }
       ),
 
-      fetch('http://localhost:8080/api/teaches').then((response) => {
+      fetch('https://skillswap-qivf.onrender.com/api/teaches').then((response) => {
         if (!response.ok) {
           throw new Error('Failed to fetch teaching data');
         }
@@ -79,7 +79,7 @@ export default function StudentProfile() {
       }),
 
       fetch(
-        `http://localhost:8080/api/wants-to-learn/student/${studentId}`
+        `https://skillswap-qivf.onrender.com/api/wants-to-learn/student/${studentId}`
       ).then((response) => {
         if (!response.ok) {
           throw new Error('Failed to fetch learning data');
@@ -87,14 +87,14 @@ export default function StudentProfile() {
         return response.json();
       }),
 
-      fetch('http://localhost:8080/api/skills').then((response) => {
+      fetch('https://skillswap-qivf.onrender.com/api/skills').then((response) => {
         if (!response.ok) {
           throw new Error('Failed to fetch skills');
         }
         return response.json();
       }),
 
-      fetch('http://localhost:8080/api/reviews').then((response) => {
+      fetch('https://skillswap-qivf.onrender.com/api/reviews').then((response) => {
         if (!response.ok) {
           throw new Error('Failed to fetch reviews');
         }
@@ -222,7 +222,7 @@ export default function StudentProfile() {
           .filter((item) => !selectedTeaching.has(item.skillId))
           .map(async (item) => {
             const response = await fetch(
-              `http://localhost:8080/api/teaches/${item.teachId}`,
+              `https://skillswap-qivf.onrender.com/api/teaches/${item.teachId}`,
               { method: 'DELETE' }
             );
 
@@ -237,7 +237,7 @@ export default function StudentProfile() {
           .filter((item) => !selectedLearning.has(item.skillId))
           .map(async (item) => {
             const response = await fetch(
-              `http://localhost:8080/api/wants-to-learn/${item.learnId}`,
+              `https://skillswap-qivf.onrender.com/api/wants-to-learn/${item.learnId}`,
               { method: 'DELETE' }
             );
 
@@ -256,7 +256,7 @@ export default function StudentProfile() {
         editTeachingSkillIds
           .filter((skillId) => !existingTeaching.has(skillId))
           .map(async (skillId) => {
-            const response = await fetch('http://localhost:8080/api/teaches', {
+            const response = await fetch('https://skillswap-qivf.onrender.com/api/teaches', {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
@@ -280,7 +280,7 @@ export default function StudentProfile() {
           .filter((skillId) => !existingLearning.has(skillId))
           .map(async (skillId) => {
             const response = await fetch(
-              'http://localhost:8080/api/wants-to-learn',
+              'https://skillswap-qivf.onrender.com/api/wants-to-learn',
               {
                 method: 'POST',
                 headers: {
@@ -302,8 +302,8 @@ export default function StudentProfile() {
       );
 
       const [teachesResponse, wantsResponse] = await Promise.all([
-        fetch('http://localhost:8080/api/teaches'),
-        fetch(`http://localhost:8080/api/wants-to-learn/student/${studentId}`),
+        fetch('https://skillswap-qivf.onrender.com/api/teaches'),
+        fetch(`https://skillswap-qivf.onrender.com/api/wants-to-learn/student/${studentId}`),
       ]);
 
       if (!teachesResponse.ok || !wantsResponse.ok) {

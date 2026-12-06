@@ -8,7 +8,7 @@ const navLinks = [
   { label: 'About', href: '#about' },
 ];
 
-const API_BASE = 'http://localhost:8080/api';
+const API_BASE = 'https://skillswap-qivf.onrender.com/api';
 
 type Skill = {
   skillId: number;

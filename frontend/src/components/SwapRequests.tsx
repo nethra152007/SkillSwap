@@ -90,7 +90,7 @@ export default function SwapRequests() {
     }
 
     Promise.all([
-      fetch('http://localhost:8080/api/swap-requests').then(
+      fetch('https://skillswap-qivf.onrender.com/api/swap-requests').then(
         (response) => {
           if (!response.ok) {
             throw new Error('Failed to fetch requests');
@@ -100,7 +100,7 @@ export default function SwapRequests() {
         }
       ),
 
-      fetch('http://localhost:8080/api/students').then((response) => {
+      fetch('https://skillswap-qivf.onrender.com/api/students').then((response) => {
         if (!response.ok) {
           throw new Error('Failed to fetch students');
         }
@@ -108,7 +108,7 @@ export default function SwapRequests() {
         return response.json();
       }),
 
-      fetch('http://localhost:8080/api/skills').then((response) => {
+      fetch('https://skillswap-qivf.onrender.com/api/skills').then((response) => {
         if (!response.ok) {
           throw new Error('Failed to fetch skills');
         }
@@ -136,7 +136,7 @@ export default function SwapRequests() {
           Promise.all(
             acceptedRequests.map(async (request) => {
               const response = await fetch(
-                `http://localhost:8080/api/skill-sessions/request/${request.requestId}`
+                `https://skillswap-qivf.onrender.com/api/skill-sessions/request/${request.requestId}`
               );
 
               if (!response.ok) {
@@ -206,7 +206,7 @@ export default function SwapRequests() {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/api/skill-sessions/${session.sessionId}`,
+        `https://skillswap-qivf.onrender.com/api/skill-sessions/${session.sessionId}`,
         {
           method: 'PUT',
           headers: {
@@ -255,7 +255,7 @@ export default function SwapRequests() {
 
     try {
       const sessionResponse = await fetch(
-        `http://localhost:8080/api/skill-sessions/request/${request.requestId}`
+        `https://skillswap-qivf.onrender.com/api/skill-sessions/request/${request.requestId}`
       );
 
       if (sessionResponse.status === 404) {
@@ -280,7 +280,7 @@ export default function SwapRequests() {
       }
 
       const reviewsResponse = await fetch(
-        `http://localhost:8080/api/reviews/session/${session.sessionId}`
+        `https://skillswap-qivf.onrender.com/api/reviews/session/${session.sessionId}`
       );
 
       if (!reviewsResponse.ok) {
@@ -344,7 +344,7 @@ export default function SwapRequests() {
 
     try {
       const response = await fetch(
-        'http://localhost:8080/api/reviews',
+        'https://skillswap-qivf.onrender.com/api/reviews',
         {
           method: 'POST',
           headers: {
@@ -393,7 +393,7 @@ export default function SwapRequests() {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/api/swap-requests/${request.requestId}`,
+        `https://skillswap-qivf.onrender.com/api/swap-requests/${request.requestId}`,
         {
           method: 'PUT',
           headers: {
@@ -480,7 +480,7 @@ export default function SwapRequests() {
 
     try {
       const existingResponse = await fetch(
-        `http://localhost:8080/api/skill-sessions/request/${selectedRequest.requestId}`
+        `https://skillswap-qivf.onrender.com/api/skill-sessions/request/${selectedRequest.requestId}`
       );
 
       if (existingResponse.ok) {
@@ -497,7 +497,7 @@ export default function SwapRequests() {
       }
 
       const response = await fetch(
-        'http://localhost:8080/api/skill-sessions',
+        'https://skillswap-qivf.onrender.com/api/skill-sessions',
         {
           method: 'POST',
           headers: {

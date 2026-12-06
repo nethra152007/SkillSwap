@@ -15,19 +15,19 @@ export default function Stats() {
 
   useEffect(() => {
     Promise.all([
-      fetch('http://localhost:8080/api/skills').then((response) => {
+      fetch('https://skillswap-qivf.onrender.com/api/skills').then((response) => {
         if (!response.ok) {
           throw new Error('Failed to fetch skills');
         }
         return response.json();
       }),
-      fetch('http://localhost:8080/api/categories').then((response) => {
+      fetch('https://skillswap-qivf.onrender.com/api/categories').then((response) => {
         if (!response.ok) {
           throw new Error('Failed to fetch categories');
         }
         return response.json();
       }),
-      fetch('http://localhost:8080/api/students').then((response) => {
+      fetch('https://skillswap-qivf.onrender.com/api/students').then((response) => {
         if (!response.ok) {
           throw new Error('Failed to fetch students');
         }
